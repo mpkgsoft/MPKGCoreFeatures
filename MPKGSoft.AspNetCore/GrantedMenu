@@ -1,0 +1,11 @@
+﻿namespace MPKGSoft.AspNetCore
+{
+    public class GrantedMenu
+    {
+        public int MenuId { get; set; }
+        public string Name { get; set; } = null!;
+        public string Description { get; set; } = null!;
+        public int? ParentMenuId { get; set; }
+        public string redirectUrl {get;set;} = null!;
+    }
+}
