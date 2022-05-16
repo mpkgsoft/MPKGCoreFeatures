@@ -105,7 +105,7 @@ namespace MPKGSoft.AspNetCore
         protected string WebRootPath { get => _whe.WebRootPath; }
 
         protected int SessionTimeOut { get => Convert.ToInt32(_config["Session:TimeOut"]); }
-        protected void LoginUser(long userId, string userName, string userFullName, string? profileImageUrl, long userLoginId, IList<GrantedMenu> userMenu)
+        protected void LoginUser(long userId, string userName, int roleId, string role, string userFullName, string? profileImageUrl, long userLoginId, IList<GrantedMenu> userMenu)
         {
             HttpContext.Session.Clear();
             _cache.Remove(userName);
@@ -114,6 +114,8 @@ namespace MPKGSoft.AspNetCore
             _cache.Set<string>(userName + "LastVisit", DateTime.Now.ToString());
             _mpkgSession.SetLong(SessionKeys.UserId, userId);
             _mpkgSession.SetString(SessionKeys.UserName, userName);
+            _mpkgSession.SetInt(SessionKeys.RoleId, roleId);
+            _mpkgSession.SetString(SessionKeys.Role, role);
             _mpkgSession.SetString(SessionKeys.UserFullName, userFullName);
             _mpkgSession.SetString(SessionKeys.UserProfileImageUrl, profileImageUrl is null?String.Empty:profileImageUrl.ToString());
             _mpkgSession.SetLong(SessionKeys.UserLoginId, userLoginId);
